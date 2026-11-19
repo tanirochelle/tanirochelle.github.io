@@ -548,30 +548,32 @@ dialog::backdrop { background: var(--scrim); }
       <div class="plate-body">
         <div class="prose">
           <p>PM2.5 is fine inhalable particulate matter, 2.5 micrometers and smaller, and it poses a risk for a wide range of health issues. Health and policy research depends on models that predict its concentration everywhere, including the places between ground monitors.</p>
-          <p>Working with Associate Professor Kayleigh Keller, I compared the available datasets: ACAG, GHAP and its U.S. counterpart USHAP, SEDAC, and CACES. They arrive as a mix of raster and vector data on different grids. I built a master grid, matched each model to its coordinate reference system and projection, and resampled with bilinear interpolation so the models could be differenced cell by cell. All of the work is in R.</p>
+          <p>Working with Associate Professor Kayleigh Keller, I compared the available datasets: GHAP and its U.S. counterpart USHAP, the North American and global products from ACAG, SEDAC, and CACES. They arrive as a mix of raster and vector data on different grids. I built a master grid, matched each model to its coordinate reference system and projection, and resampled with bilinear interpolation so the models could be differenced cell by cell. All of the work is in R.</p>
           <h3>Summer 2026: where the models disagree</h3>
           <ul>
-            <li>No two independent datasets are aligned.</li>
-            <li>GHAP predicts significantly higher concentrations than the others.</li>
-            <li>ACAG&rsquo;s regional model is a crop of its global model, and the two are identical.</li>
-            <li>The western United States is the most uncertain region.</li>
+            <li>No two models line up closely. Across the 2017 grid, the closest pair is ACAG&rsquo;s two products (r&nbsp;=&nbsp;0.76), while GHAP and USHAP correlate at only r&nbsp;=&nbsp;0.19.</li>
+            <li>GHAP predicts higher concentrations than every other model: 2.7 to 4.0&nbsp;&micro;g/m&sup3; higher on average, and higher in 96% to 99.8% of grid cells.</li>
+            <li>ACAG&rsquo;s North American and global products give different maps. The North American product averages 1.1&nbsp;&micro;g/m&sup3; lower and is lower in 86% of grid cells.</li>
+            <li>The models disagree most in the western United States, where the standard deviation across the four models reaches 6&nbsp;&micro;g/m&sup3; or more, compared with under 2&nbsp;&micro;g/m&sup3; across most of the East.</li>
           </ul>
-          <h3>Fall 2026: urban and rural performance</h3>
+          <p>These summer results compare the models with each other, so they show agreement, not accuracy. The fall work tests accuracy against monitors.</p>
+          <h3>Fall 2026: accuracy against EPA monitors</h3>
           <p>This began as a paid summer position, and I was asked to continue into the fall. I checked the models against EPA monitors for PM2.5, nitrogen dioxide (NO<sub>2</sub>) and ozone (O<sub>3</sub>), then sorted each monitor as urban or rural using 2020 Census urban areas to ask whether the models work equally well in both.</p>
           <ul>
-            <li>They do not, and the gap depends on the pollutant. All three NO<sub>2</sub> models overestimate rural monitors by 35% to 97%, compared with &minus;4% to +14% at urban monitors.</li>
-            <li>Ozone shows the opposite pattern. The coarsest model (CAMS, 80 km cells) overestimates urban monitors more, because it cannot capture how city emissions remove ozone locally.</li>
-            <li>PM2.5 errors are modest in both settings. USHAP matched the monitors best (R&sup2; 0.91 to 0.97).</li>
-            <li>The models disagree with each other more at urban monitors for every pollutant.</li>
+            <li>For annual PM2.5 at regulatory (FRM/FEM) monitors, USHAP matched best in both years (R&sup2; 0.93 in 2019, 0.95 in 2020). The rest of the order changed between years: ACAG North America was second in 2019 (0.85, then ACAG global 0.61 and GHAP 0.56), and GHAP was second in 2020 (0.81, then ACAG North America 0.72 and ACAG global 0.61).</li>
+            <li>Urban and rural performance is not the same, and the gap depends on the pollutant. All three NO<sub>2</sub> models overestimate rural monitors by 35% to 97%, compared with &minus;4% to +14% at urban monitors.</li>
+            <li>Ozone shows the opposite pattern. The coarsest model (CAMS, 80 km cells) overestimates urban monitors more than rural ones (+14% vs +8%).</li>
+            <li>PM2.5 errors are modest in both settings. USHAP scored R&sup2; 0.91 to 0.97 in each setting and year, and ACAG North America scored about the same at urban and rural monitors in 2019 (0.83 vs 0.85).</li>
+            <li>In absolute terms, the models disagree with each other more at urban monitors for every pollutant.</li>
           </ul>
         </div>
         <dl class="notes">
           <div><dt>Role</dt><dd>Undergraduate researcher, Department of Statistics, Colorado State University</dd></div>
           <div><dt>Advisor</dt><dd>Kayleigh Keller, Associate Professor</dd></div>
           <div><dt>Tools</dt><dd>R (sf, terra, tigris)</dd></div>
-          <div><dt>Methods</dt><dd>R&sup2;, normalized RMSE and bias, Wilcoxon rank-sum test</dd></div>
-          <div><dt>Datasets</dt><dd><ul class="defs"><li><b>EPA AQS</b> Air Quality System monitors, used as ground truth</li><li><b>ACAG</b> Atmospheric Composition Analysis Group</li><li><b>GHAP</b> Global High-resolution and High-quality Air Pollutants</li><li><b>USHAP</b> U.S. High Air Pollutants, the regional GHAP product</li><li><b>SEDAC</b> NASA Socioeconomic Data and Applications Center</li><li><b>CACES</b> Center for Air, Climate and Energy Solutions</li><li><b>Anenberg</b> NO<sub>2</sub> model</li><li><b>CAMS</b> Copernicus Atmosphere Monitoring Service ozone</li></ul></dd></div>
-          <div><dt>Resolution</dt><dd>1 km grids (CACES varies)</dd></div>
+          <div><dt>Methods</dt><dd>Cell-by-cell differencing, cross-model standard deviation, Pearson correlation, R&sup2;, normalized RMSE and bias, Wilcoxon rank-sum test</dd></div>
+          <div><dt>Datasets</dt><dd><ul class="defs"><li><b>EPA AQS</b> Air Quality System monitors, the reference for accuracy</li><li><b>ACAG NA</b> Atmospheric Composition Analysis Group, North American product (V6.NA.01; Shen et al., <i>ACS ES&amp;T Air</i>, <a href="https://doi.org/10.1021/acsestair.5c00251" target="_blank" rel="noopener">doi:10.1021/acsestair.5c00251</a>)</li><li><b>ACAG GL</b> ACAG global product (V6.GL.03), cropped to North America</li><li><b>GHAP</b> Global High-resolution and High-quality Air Pollutants</li><li><b>USHAP</b> U.S. High Air Pollutants, the regional GHAP product</li><li><b>SEDAC</b> NASA Socioeconomic Data and Applications Center</li><li><b>CACES</b> Center for Air, Climate and Energy Solutions</li><li><b>Anenberg</b> NO<sub>2</sub> model</li><li><b>CAMS</b> Copernicus Atmosphere Monitoring Service ozone</li></ul></dd></div>
+          <div><dt>Resolution</dt><dd>Mostly 1 km grids; GHAP ozone 10 km, CAMS 80 km, CACES varies</dd></div>
           <div><dt>Reference level</dt><dd>NAAQS annual PM2.5 limit: 9 &micro;g/m&sup3;</dd></div>
         </dl>
       </div>
@@ -585,19 +587,15 @@ dialog::backdrop { background: var(--scrim); }
         </figure>
 
         <figure class="pm-lead">
-          <button class="shot" type="button" data-group="PM2.5" data-full="pm-disagreement.jpg" data-caption="Four-model disagreement for 2017, as the standard deviation across models in µg/m³. Darker reds mark higher disagreement.">
+          <button class="shot" type="button" data-group="PM2.5" data-full="pm-disagreement.jpg" data-caption="Four-model disagreement for 2017 (GHAP, USHAP, ACAG North America and ACAG global), as the standard deviation across models in µg/m³. Darker reds mark higher disagreement.">
             <span class="neatline" style="display:block"><img src="pm-disagreement.jpg" alt="Map of the contiguous United States showing the standard deviation among four PM2.5 models in 2017; disagreement is highest across the West" width="1296" height="776" loading="lazy"></span>
           </button>
-          <figcaption class="lead-cap">Summer 2026: four-model disagreement for 2017, as the standard deviation across models. The darkest reds sit in the mountain West.</figcaption>
+          <figcaption class="lead-cap">Summer 2026: disagreement among GHAP, USHAP and the two ACAG products for 2017, as the standard deviation across models. The darkest reds sit in the mountain West.</figcaption>
         </figure>
 
         <div class="block">
           <h3>More from the analysis</h3>
           <div class="thumbs thumbs-4">
-            <button class="shot thumb" type="button" data-group="PM2.5" data-full="pm-differences.png" data-caption="Pairwise model differences for 2017. GHAP runs higher than every other model; the ACAG North America and global products are identical.">
-              <span class="frame"><img src="t-pm-differences.jpg" alt="Six maps of pairwise differences between PM2.5 models in 2017" width="560" height="400" loading="lazy"></span>
-              <span class="cap">Pairwise differences, 2017</span>
-            </button>
             <button class="shot thumb" type="button" data-group="PM2.5" data-full="pm-grid-2017.png" data-caption="2017 grid discrepancy map, GHAP minus USHAP. Blue: higher GHAP predictions. Red: higher USHAP predictions.">
               <span class="frame"><img src="t-pm-grid-2017.jpg" alt="2017 discrepancy map between GHAP and USHAP" width="560" height="400" loading="lazy"></span>
               <span class="cap">GHAP minus USHAP, 2017</span>
