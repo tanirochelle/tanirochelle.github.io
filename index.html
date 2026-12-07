@@ -392,7 +392,7 @@ dialog::backdrop { background: var(--scrim); }
           <div class="about">
             <p>I am a Navy veteran and a student at Colorado State University, majoring in both Statistics and Environmental and Natural Resource Economics, with a minor in Applied Data Science.</p>
             <p>My spatial analysis experience is older than my mapping. As a Sonar Technician in the Navy, I used acoustic analytics to locate underwater objects by sound, so I was thinking in bearing, range and position long before I opened GIS software. Over nine years of active duty I supervised watch teams in acoustic analysis, then taught sonar operations as a Master Training Specialist.</p>
-            <p>I took my first GIS course in January 2026. By May I had been selected for an internship with the Department of Statistics, mapping exposome data models. That work led me to trade an elective for NR 450 Geospatial Project Design and Analysis, where a partner and I are modeling rainfall flooding in San Diego. Although my time in GIS has been short, I have grown quickly in it.</p>
+            <p>I took my first GIS course in January 2026. By May I had been selected for an internship with the Department of Statistics, mapping exposome data models. That work led me to trade an elective for NR 450 Geospatial Project Design and Analysis, where a partner and I modeled rainfall flooding in San Diego. Although my time in GIS has been short, I have grown quickly in it.</p>
           </div>
           <p class="hero-contact"><span class="sel">tani.lambert@colostate.edu</span><a href="https://www.linkedin.com/in/tani-lambert-981466387/" target="_blank" rel="noopener">LinkedIn</a></p>
         </div>
@@ -451,13 +451,13 @@ dialog::backdrop { background: var(--scrim); }
         <h2 id="gis-months">Ten months of GIS</h2>
         <p>My GIS work began in January 2026, building on a spatial analysis background from Navy sonar. Each bar below is one body of work, drawn against a scale bar in months.</p>
       </div>
-      <div class="tracks" role="img" aria-label="Timeline, January to October 2026. Introduction to Geospatial Science course: January to May. Air pollution model research: May to present. San Diego flooding analysis for NR 450: August to present.">
+      <div class="tracks" role="img" aria-label="Timeline, January to October 2026. Introduction to Geospatial Science course: January to May. Air pollution model research: May to present. San Diego flooding analysis for NR 450: August to December.">
         <p class="track-label"><b>NR 319 Introduction to Geospatial Science</b> <span>&middot; January to May &middot; final project on nuclear siting in Utah</span></p>
         <div class="track-bar c-utah" data-start="2026-01" data-end="2026-05" style="grid-column: 1 / 6"></div>
         <p class="track-label"><b>Air pollution model research</b> <span>&middot; May to present &middot; Department of Statistics</span></p>
         <div class="track-bar c-pm open" data-start="2026-05" style="grid-column: 5 / 11"></div>
-        <p class="track-label"><b>San Diego rainfall flooding</b> <span>&middot; August to present &middot; NR 450 Geospatial Project Design and Analysis</span></p>
-        <div class="track-bar c-sd open" data-start="2026-08" style="grid-column: 8 / 11"></div>
+        <p class="track-label"><b>San Diego rainfall flooding</b> <span>&middot; August to December &middot; NR 450 Geospatial Project Design and Analysis</span></p>
+        <div class="track-bar c-sd" data-start="2026-08" data-end="2026-12" style="grid-column: 8 / 11"></div>
       </div>
       <div class="scalebar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="months" aria-hidden="true"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span></div>
@@ -469,53 +469,71 @@ dialog::backdrop { background: var(--scrim); }
   <section class="band" id="san-diego">
     <div class="wrap">
       <header class="plate-head">
-        <p class="mono"><span class="swatch c-sd"></span>August 2026 to present &middot; NR 450 course project with Alexis Rhodes &middot; In progress</p>
+        <p class="mono"><span class="swatch c-sd"></span>August to December 2026 &middot; NR 450 course project with Alexis Rhodes &middot; Complete</p>
         <h2>San Diego rainfall flooding</h2>
-        <p class="deck">In January 2024 an intense storm flooded San Diego neighborhoods that FEMA maps rate as low risk. We built a model that predicts where that flooding happened far better than the FEMA zones do.</p>
+        <p class="deck">In January 2024 an intense storm flooded San Diego neighborhoods that FEMA maps rate as low risk. We built a model that identifies where that flooding happened far better than the FEMA zones do.</p>
       </header>
 
       <div class="plate-body">
         <div class="prose">
-          <p>My partner Alexis Rhodes and I built a seven-factor flood susceptibility model: Height Above Nearest Drainage (HAND), a rainfall-weighted Topographic Wetness Index (TWI), soils, land cover, and distances to the coast, lakes and roads. We weighted the factors with the Analytic Hierarchy Process (AHP), working in R (terra, gstat, WhiteboxTools) and ArcGIS Pro. HAND turned out to be the strongest single factor.</p>
-          <p>We validated the model against the city&rsquo;s 311 flood reports. It ranked flooded locations well (AUC 0.71), while FEMA flood zones barely beat chance (AUC 0.54). Its highest-risk class covers 2.6% of the city but held 18% of the reports.</p>
-          <p>We then flagged high-risk areas outside FEMA zones and found that major roads near military installations cross them at more than twice the expected rate. A case study of Norfolk, Virginia, identified rainfall flooding measures San Diego could adopt.</p>
-          <p>We are now publishing the results as an ArcGIS Online web map and a StoryMap, with FGDC metadata for every layer. An early draft of the StoryMap is online while we finish it.</p>
-          <p class="pub-links"><a href="https://storymaps.arcgis.com/stories/0dff878a5b774c09998113c5dcbf39c6" target="_blank" rel="noopener">View the StoryMap draft</a></p>
+          <p>On January 22, 2024, more than two inches of rain fell on parts of San Diego in a few hours. Residents filed 516 flood reports through the city&rsquo;s Get It Done 311 app, and 86% of them came from outside FEMA&rsquo;s flood zones, which are built for river and coastal flooding rather than rain that pools in low streets.</p>
+          <p>My partner Alexis Rhodes and I built a seven-factor flood susceptibility model: Height Above Nearest Drainage (HAND), a rainfall-weighted Topographic Wetness Index (TWI), soils, land cover, and distances to the coast, lakes and roads. We weighted the factors with the Analytic Hierarchy Process (AHP) and built the terrain layers, overlays and validation in R (terra, gstat, WhiteboxTools, pROC), with layouts and publishing in ArcGIS Pro and ArcGIS Online.</p>
+          <p>We tested seven maps against the 311 reports with ROC curves. HAND alone and the final overlay both ranked flooded locations well (AUC 0.71), while FEMA flood zones barely beat chance (0.54). The overlay&rsquo;s Very High class covers 2.6% of the city but held 18% of the reports. Logistic regression compared with AIC showed that terrain and storm rainfall together explained the reports far better than either alone.</p>
+          <p>We then flagged high-risk areas outside FEMA zones. Major roads cross them at 2.3 times the rate expected from area alone, and near Naval Base San Diego, 30 of 40 flood reports on major roads fell on flagged sections. We mapped the city&rsquo;s stormwater projects against those areas and drew on Norfolk, Virginia, for measures San Diego could adopt.</p>
+          <p>The project is written up as a research paper and published as an ArcGIS StoryMap with interactive web maps, with FGDC metadata for every layer.</p>
+          <p class="pub-links"><a href="https://storymaps.arcgis.com/stories/0dff878a5b774c09998113c5dcbf39c6" target="_blank" rel="noopener">View the StoryMap: Beyond the Floodplain</a></p>
         </div>
         <dl class="notes">
           <div><dt>Context</dt><dd>NR 450 Geospatial Project Design and Analysis, Colorado State University, with Alexis Rhodes</dd></div>
-          <div><dt>Tools</dt><dd>R (terra, gstat, WhiteboxTools), ArcGIS Pro, ArcGIS Online, StoryMaps, Python (arcpy)</dd></div>
-          <div><dt>Methods</dt><dd>AHP weighting, kriging, HAND, TWI, ROC/AUC validation</dd></div>
-          <div><dt>Data</dt><dd><ul class="defs"><li><b>Get It Done</b> City of San Diego 311 flood reports, used for validation</li><li><b>NOAA</b> Precipitation totals</li><li><b>FEMA</b> Flood zones, used for comparison</li><li><b>Sentinel-1 SAR and JRC surface water</b> Explored, not used in the final model</li></ul></dd></div>
+          <div><dt>Tools</dt><dd>R (terra, gstat, WhiteboxTools, pROC), ArcGIS Pro, ArcGIS Online, StoryMaps, Python (arcpy)</dd></div>
+          <div><dt>Methods</dt><dd>HAND, TWI, AHP weighting, kriging, ROC/AUC with DeLong tests, frequency ratios, logistic regression with AIC</dd></div>
+          <div><dt>Data</dt><dd><ul class="defs"><li><b>Get It Done</b> City of San Diego 311 flood reports, used for validation</li><li><b>NOAA and CHIRPS</b> Station storm totals and long-term rainfall</li><li><b>FEMA</b> Flood zones, used for comparison</li><li><b>SanGIS and SANDAG</b> Elevation, soils, roads and military facilities</li><li><b>Sentinel-1 SAR and JRC surface water</b> Explored, not used in the final model</li></ul></dd></div>
           <div><dt>Metadata</dt><dd>FGDC metadata for every layer</dd></div>
         </dl>
       </div>
 
       <div class="figs">
         <dl class="results" aria-label="Validation results">
-          <div><dt>Model AUC</dt><dd>0.71</dd><p>Ranks flooded locations well</p></div>
+          <div><dt>Model AUC</dt><dd>0.71</dd><p>HAND and the final overlay rank flooded locations well</p></div>
           <div><dt>FEMA zones AUC</dt><dd>0.54</dd><p>Barely better than chance (0.50)</p></div>
-          <div><dt>Highest-risk class</dt><dd>2.6% <span>of area</span></dd><p>Held 18% of the 311 flood reports</p></div>
+          <div><dt>Very High class</dt><dd>2.6% <span>of area</span></dd><p>Held 18% of the 311 flood reports</p></div>
         </dl>
 
         <div class="pair">
           <figure>
-            <button class="shot" type="button" data-group="San Diego" data-full="sd-getitdone.jpg" data-caption="January 22, 2024: NOAA precipitation totals, Get It Done flooding and drainage calls, and flood inundation areas.">
-              <span class="neatline" style="display:block"><img src="t-sd-getitdone.jpg" alt="Map of San Diego with a heat map of Get It Done flooding and drainage calls, precipitation totals as graduated circles, and flood inundation areas" width="560" height="725" loading="lazy"></span>
+            <button class="shot" type="button" data-group="San Diego" data-full="sd-overlay.jpg" data-caption="Flood susceptibility from the final AHP overlay (HAND weighted above TWI), in five classes from Very Low to Very High.">
+              <span class="neatline" style="display:block"><img src="t-sd-overlay.jpg" alt="Map of San Diego flood susceptibility in five blue classes, highest around San Diego Bay, Mission Bay and drainage corridors" width="560" height="725" loading="lazy"></span>
             </button>
-            <figcaption class="lead-cap">January 22, 2024. Get It Done flooding and drainage calls against NOAA precipitation totals and flood inundation areas.</figcaption>
+            <figcaption class="lead-cap">Final model: flood susceptibility from the AHP overlay, with HAND weighted above TWI.</figcaption>
           </figure>
           <figure>
-            <button class="shot" type="button" data-group="San Diego" data-full="sd-twi.jpg" data-caption="Early step: Topographic Wetness Index, San Diego. Low values mark steep terrain; high values mark floodplains. TWI became one of the seven factors in the final model.">
-              <span class="neatline" style="display:block"><img src="t-sd-twi.jpg" alt="Topographic Wetness Index map of San Diego, from low values on steep terrain to high values on floodplains" width="560" height="725" loading="lazy"></span>
+            <button class="shot" type="button" data-group="San Diego" data-full="sd-fema-reports.jpg" data-caption="January 2024: density of Get It Done flood reports against FEMA's Special Flood Hazard Area. 86% of reports came from outside FEMA flood zones.">
+              <span class="neatline" style="display:block"><img src="t-sd-fema-reports.jpg" alt="Map of Get It Done flood report density over FEMA flood zones, with the densest reports outside the zones around Naval Base San Diego" width="560" height="725" loading="lazy"></span>
             </button>
-            <figcaption class="lead-cap">Early step: Topographic Wetness Index, later one of the seven model factors.</figcaption>
+            <figcaption class="lead-cap">January 2024 flood reports against FEMA flood zones. 86% fell outside them.</figcaption>
           </figure>
         </div>
 
-        <div class="progress">
-          <p class="mono">Status, November 2026</p>
-          <p>The seven-factor AHP model is built and validated against 311 flood reports. A first draft of the StoryMap is published; the full StoryMap and the ArcGIS Online web map are in progress.</p>
+        <div class="block">
+          <h3>More from the analysis</h3>
+          <div class="thumbs thumbs-4">
+            <button class="shot thumb" type="button" data-group="San Diego" data-full="sd-flagged-roads.jpg" data-caption="High and Very High susceptibility outside FEMA flood zones (flagged areas), with exposed major roads and military facilities.">
+              <span class="frame"><img src="t-sd-flagged-roads.jpg" alt="Map of flagged flood areas, exposed major roads in red and military facilities" width="560" height="725" loading="lazy"></span>
+              <span class="cap">Flagged areas and exposed roads</span>
+            </button>
+            <button class="shot thumb" type="button" data-group="San Diego" data-full="sd-cip.jpg" data-caption="City of San Diego stormwater capital projects by status, shown against flagged areas.">
+              <span class="frame"><img src="t-sd-cip.jpg" alt="Map of City of San Diego stormwater capital projects by status over flagged flood areas" width="560" height="725" loading="lazy"></span>
+              <span class="cap">City stormwater projects</span>
+            </button>
+            <button class="shot thumb" type="button" data-group="San Diego" data-full="sd-roc.jpg" data-caption="ROC curves for the January storm: each map tested against Get It Done flood reports.">
+              <span class="frame"><img src="t-sd-roc.jpg" alt="ROC curves comparing the seven maps against January flood reports" width="560" height="557" loading="lazy"></span>
+              <span class="cap">ROC curves, January</span>
+            </button>
+            <button class="shot thumb" type="button" data-group="San Diego" data-full="sd-twi.jpg" data-caption="Early step: Topographic Wetness Index, San Diego. Low values mark steep terrain; high values mark floodplains. TWI became one of the seven factors in the final model.">
+              <span class="frame"><img src="t-sd-twi.jpg" alt="Topographic Wetness Index map of San Diego, from low values on steep terrain to high values on floodplains" width="560" height="725" loading="lazy"></span>
+              <span class="cap">Early step: TWI</span>
+            </button>
+          </div>
         </div>
 
         <div class="block">
@@ -523,20 +541,21 @@ dialog::backdrop { background: var(--scrim); }
           <ol class="steps">
             <li><h3>Data acquisition</h3><p>Identify vector and raster sources, pull datasets through Google Earth Engine and collect Get It Done 311 flood reports.</p></li>
             <li><h3>Verification and cleaning</h3><p>Reproject layers, check for missing data, reclassify rasters, clip to the city boundary and geocode the Get It Done data.</p></li>
-            <li><h3>Elevation and road maps</h3><p>Derive slope and aspect from digital elevation models, and map the major roads leading to military installations.</p></li>
-            <li><h3>Flood event exploration</h3><p>Explore Sentinel-1 SAR and JRC surface water data for the storm. These were explored but not used in the final model.</p></li>
-            <li><h3>Susceptibility model</h3><p>Build seven factors, including HAND and a rainfall-weighted TWI, and weight them with the Analytic Hierarchy Process.</p></li>
-            <li><h3>Validation</h3><p>Test the model and FEMA flood zones against 311 flood reports with ROC curves and AUC.</p></li>
+            <li><h3>Terrain layers</h3><p>From the elevation model, fill depressions, derive slope and flow, and build TWI and HAND in R with WhiteboxTools.</p></li>
+            <li><h3>Flood event exploration</h3><p>Explore Sentinel-1 SAR and JRC surface water data for the storm, and krige storm rainfall from NOAA stations.</p></li>
+            <li><h3>Susceptibility model</h3><p>Score seven factors, including HAND and a rainfall-weighted TWI, and weight them with the Analytic Hierarchy Process.</p></li>
+            <li><h3>Validation</h3><p>Test seven maps against 311 flood reports with ROC curves and AUC, and compare terrain and rainfall with logistic regression and AIC.</p></li>
             <li><h3>Vulnerability analysis</h3><p>Flag high-risk areas outside FEMA zones and measure how often major roads near military installations cross them.</p></li>
-            <li><h3>Norfolk case study</h3><p>Identify rainfall flooding measures from Norfolk, Virginia, that San Diego could adopt.</p></li>
-            <li><h3>Publication</h3><p>Publish an ArcGIS Online web map and a StoryMap, with FGDC metadata for every layer. In progress; <a href="https://storymaps.arcgis.com/stories/0dff878a5b774c09998113c5dcbf39c6" target="_blank" rel="noopener">StoryMap draft</a>.</p></li>
+            <li><h3>Mitigation review</h3><p>Map the city&rsquo;s stormwater projects against flagged areas, and identify measures from Norfolk, Virginia, that San Diego could adopt.</p></li>
+            <li><h3>Publication</h3><p>Write up the research paper and publish a <a href="https://storymaps.arcgis.com/stories/0dff878a5b774c09998113c5dcbf39c6" target="_blank" rel="noopener">StoryMap</a> with web maps and FGDC metadata for every layer.</p></li>
           </ol>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ Project 2 ============ -->
+  
+<!-- ============ Project 2 ============ -->
   <section class="band" id="pm25">
     <div class="wrap">
       <header class="plate-head">
@@ -748,7 +767,7 @@ dialog::backdrop { background: var(--scrim); }
 <footer>
   <div class="wrap">
     <p class="mono">Tani Lambert &middot; Colorado State University</p>
-    <p class="mono">Updated November 2026</p>
+    <p class="mono">Updated December 2026</p>
   </div>
 </footer>
 
